@@ -1,0 +1,95 @@
+{% extends "dashboard/dashboard_base.html" %}
+{% load humanize %}
+{% block title %}Dashboard{% endblock %}
+{% block sidebar_content_management %}
+<div class="nav-item-header">
+    Shopping
+</div>
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'shop' %}">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'cart' %}">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </a>
+    </li>
+</ul>
+{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="dashboard-card p-4">
+            <small class="text-uppercase text-muted mb-1">Total Orders</small>
+            <h3 class="fs-4 mb-0">{{ total_orders|default:"0"|intcomma }}</h3>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="dashboard-card p-4">
+            <small class="text-uppercase text-muted mb-1">Pending Orders</small>
+            <h3 class="fs-4 mb-0">{{ pending_orders|default:"0"|intcomma }}</h3>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="dashboard-card p-4">
+            <small class="text-uppercase text-muted mb-1">Completed Orders</small>
+            <h3 class="fs-4 mb-0">{{ completed_orders|default:"0"|intcomma }}</h3>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="dashboard-card p-4">
+            <small class="text-uppercase text-muted mb-1">Total Spent</small>
+            <h3 class="fs-4 mb-0">${{ total_spent|default:"0"|intcomma }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-12">
+        <div class="dashboard-card p-4">
+            <div class="mb-3 text-center w-100" style="color: #000; font-weight: 600; font-size: 18px;">
+                Recent Orders
+            </div>
+            {% if recent_orders %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Sno</th>
+                                <th scope="col">Order</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ order.order_number }}</td>
+                                    <td>{{ order.status }}</td>
+                                    <td>${{ order.total_price|floatformat:2 }}</td>
+                                    <td>{{ order.created_at|date:"Y-m-d" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <div class="card-icon">
+                        <i class="fas fa-shopping-cart fs-3 mb-2"></i>
+                    </div>
+                    <div>No orders yet.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block script %}
+{% endblock %}
